@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="THE CIRCLE Santiago. Una comunidad para conectar personas, intereses y experiencias.">
+  <title>THE CIRCLE — Santiago</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./">THE CIRCLE<span> SANTIAGO</span></a><span class="top-note">COMUNIDAD · CONEXIÓN · EXPERIENCIAS</span></header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">NO ES OTRO GRUPO. ES UN PUNTO DE ENCUENTRO.</p>
+      <h1>Las conexiones<br><em>cambian todo.</em></h1>
+      <p class="intro">THE CIRCLE reúne personas en Santiago que quieren ampliar su círculo, compartir intereses y crear experiencias reales.</p>
+      <a class="primary" href="#admission">Solicitar incorporación <span>↗</span></a>
+      <div class="hero-foot"><span>SANTIAGO, CHILE</span><span>INGRESO POR SOLICITUD</span></div>
+    </section>
+    <section class="admission" id="admission">
+      <div class="section-head"><div><p class="eyebrow">FORMULARIO DE INCORPORACIÓN</p><h2>Conozcámonos.</h2></div><p class="section-copy">Completa los nueve pasos. Tu solicitud quedará registrada para revisión.</p></div>
+      <div class="form-shell">
+        <div class="progress-row"><span id="step-label">PASO 1 DE 9</span><span id="progress-percent">11%</span></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <form id="admission-form" novalidate>
+          <div class="step active" data-step="0"><p class="step-kicker">01 / IDENTIDAD</p><h3>¿Cómo te llamas?</h3><label for="full_name">Nombre y apellido</label><input id="full_name" name="full_name" autocomplete="name" required placeholder="Tu nombre completo"></div>
+          <div class="step" data-step="1"><p class="step-kicker">02 / CONTACTO</p><h3>¿A qué número podemos escribirte?</h3><label for="whatsapp">WhatsApp con código de país</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required placeholder="+56 9 1234 5678"><p class="hint">Lo utilizaremos únicamente para comunicarnos contigo sobre tu solicitud.</p></div>
+          <div class="step" data-step="2"><p class="step-kicker">03 / PERFIL</p><h3>¿En qué rango de edad estás?</h3><div class="choice-list"><label><input type="radio" name="age_range" value="18–24" required><span>18–24 años</span></label><label><input type="radio" name="age_range" value="25–34"><span>25–34 años</span></label><label><input type="radio" name="age_range" value="35–44"><span>35–44 años</span></label><label><input type="radio" name="age_range" value="45–54"><span>45–54 años</span></label><label><input type="radio" name="age_range" value="55 o más"><span>55 años o más</span></label></div></div>
+          <div class="step" data-step="3"><p class="step-kicker">04 / UBICACIÓN</p><h3>¿En qué comuna vives?</h3><label for="commune">Comuna</label><input id="commune" name="commune" required placeholder="Ej. Providencia, Ñuñoa, Santiago…"></div>
+          <div class="step" data-step="4"><p class="step-kicker">05 / INTERESES</p><h3>¿Qué te gustaría encontrar en THE CIRCLE?</h3><p class="hint">Puedes seleccionar más de una opción.</p><div class="choice-list"><label><input type="checkbox" name="interests" value="Amistades y nuevas conexiones"><span>Amistades y nuevas conexiones</span></label><label><input type="checkbox" name="interests" value="Actividades y panoramas"><span>Actividades y panoramas</span></label><label><input type="checkbox" name="interests" value="Deporte y bienestar"><span>Deporte y bienestar</span></label><label><input type="checkbox" name="interests" value="Cultura y aprendizaje"><span>Cultura y aprendizaje</span></label><label><input type="checkbox" name="interests" value="Networking y proyectos"><span>Networking y proyectos</span></label><label><input type="checkbox" name="interests" value="Viajes y exploración"><span>Viajes y exploración</span></label></div></div>
+          <div class="step" data-step="5"><p class="step-kicker">06 / COMUNIDAD</p><h3>¿Has participado antes en comunidades o grupos?</h3><div class="choice-list"><label><input type="radio" name="community_experience" value="Sí, actualmente"><span>Sí, actualmente</span></label><label><input type="radio" name="community_experience" value="Sí, anteriormente"><span>Sí, anteriormente</span></label><label><input type="radio" name="community_experience" value="No, sería mi primera vez"><span>No, sería mi primera vez</span></label></div></div>
+          <div class="step" data-step="6"><p class="step-kicker">07 / MOTIVACIÓN</p><h3>¿Qué te motiva a incorporarte?</h3><label for="motivation">Cuéntanos brevemente</label><textarea id="motivation" name="motivation" rows="5" required maxlength="1200" placeholder="Lo que te gustaría compartir, encontrar o construir…"></textarea></div>
+          <div class="step" data-step="7"><p class="step-kicker">08 / CONSENTIMIENTOS</p><h3>Antes de continuar.</h3><p class="hint">Estos cuatro consentimientos son obligatorios para enviar la solicitud. Sus textos deben coincidir con las condiciones aprobadas por THE CIRCLE.</p><div class="consent-list"><label><input type="checkbox" name="consent_privacy" required><span>Autorizo el uso de los datos que entrego para gestionar mi solicitud de incorporación.</span></label><label><input type="checkbox" name="consent_rules" required><span>Declaro que revisaré y respetaré las normas de convivencia de THE CIRCLE.</span></label><label><input type="checkbox" name="consent_conduct" required><span>Me comprometo a mantener un trato respetuoso con las demás personas de la comunidad.</span></label><label><input type="checkbox" name="consent_contact" required><span>Autorizo que THE CIRCLE me contacte por WhatsApp en relación con mi solicitud.</span></label></div><p class="hint warning">Textos provisionales: validar contra los cuatro consentimientos originales antes de publicar.</p></div>
+          <div class="step" data-step="8"><p class="step-kicker">09 / CONFIRMACIÓN</p><h3>¿Está todo correcto?</h3><p class="review-copy">Al enviar, tu solicitud se guardará en el registro privado de admisiones. El equipo revisará tus respuestas y se pondrá en contacto contigo.</p><label class="confirm-check"><input type="checkbox" id="confirm_review" required><span>Confirmo que la información entregada es correcta.</span></label></div>
+          <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
+          <div class="form-actions"><button type="button" class="back" id="back-button" disabled>Volver</button><button type="button" class="next" id="next-button">Continuar <span>→</span></button><button type="submit" class="next submit" id="submit-button" hidden>Enviar solicitud <span>↗</span></button></div>
+        </form>
+      </div>
+    </section>
+    <footer><span>THE CIRCLE · SANTIAGO</span><span>LAS COMUNIDADES SE CONSTRUYEN ENTRE TODOS.</span></footer>
+  </main>
+</body>
+</html>
